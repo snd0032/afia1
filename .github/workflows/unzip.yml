@@ -1,0 +1,21 @@
+name: Deballer le site
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deballer afia1-site.zip
+        run: |
+          if [ ! -f afia1-site.zip ]; then echo "Rien a deballer"; exit 0; fi
+          unzip -o afia1-site.zip
+          git rm -q afia1-site.zip
+          git config user.name "github-actions"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Deballage des fichiers du site"
+          git push
