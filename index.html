@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les Serviteurs de la Mosquée Afia 1</title>
+<meta name="description" content="Les comptes transparents de la Mosquée Afia 1 : objectif de la collecte, cotisations, dons, dépenses et contrôle mensuel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a sticky emerald header with a scrolling tab bar, one view at a time,
+   cream paper cards with gold hairlines; gold glowing buttons mark the main actions. */
+:root{
+  color-scheme: light;
+  --emerald:#0a5236;
+  --emerald-deep:#063523;
+  --emerald-soft:#e3f1e8;
+  --gold:#dfa21f;
+  --gold-light:#f8dd86;
+  --cream:#fbf6e8;
+  --paper:#fffdf6;
+  --ink:#15271e;
+  --muted:#5c6f64;
+  --line:#e5dcc0;
+  --ok:#1f8a52; --warn:#b7791f; --bad:#b83a2e;
+  --display:"El Messiri","Georgia",serif;
+  --body:"Figtree","Segoe UI",system-ui,sans-serif;
+  --r:16px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--cream);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;
+  background-image:radial-gradient(circle at 1px 1px,rgba(10,82,54,.07) 1px,transparent 0);background-size:22px 22px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+h2{font-size:1.7rem;color:var(--emerald)}
+h3{font-size:1.2rem;color:var(--emerald)}
+p{margin:0}
+img{max-width:100%;display:block}
+a{color:var(--emerald)}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+
+/* Test banner */
+.test{background:#3a2a05;color:var(--gold-light);font-size:.8rem;text-align:center;padding:6px 16px;letter-spacing:.04em}
+.test b{color:#fff}
+
+/* Header */
+header{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,var(--emerald-deep),var(--emerald));color:#fff;
+  box-shadow:0 4px 18px rgba(6,53,35,.25);border-bottom:2px solid var(--gold)}
+.brand{display:flex;align-items:center;gap:12px;padding:12px 0 8px}
+.crest{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 30% 30%,var(--gold-light),var(--gold));box-shadow:0 0 14px rgba(223,162,31,.6)}
+.crest svg{width:26px;height:26px}
+.brand small{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-light)}
+.brand strong{font-family:var(--display);font-size:1.25rem;font-weight:700;line-height:1.1}
+.role{margin-left:auto;display:flex;flex-direction:column;gap:2px;font-size:.7rem;color:var(--gold-light)}
+.role select{font:inherit;font-size:.8rem;padding:5px 6px;border-radius:8px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;max-width:150px}
+.role select option{color:#111}
+nav{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;color:#e7f3ec;font-size:.88rem;font-weight:600;padding:7px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.18)}
+nav a[aria-current="page"]{background:var(--gold);color:#22180a;border-color:var(--gold);box-shadow:0 0 12px rgba(223,162,31,.55)}
+nav a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold-light);outline-offset:2px}
+
+main{padding:22px 0 60px}
+.view{display:none;flex-direction:column;gap:20px}
+.view.on{display:flex}
+.lead{color:var(--muted);max-width:62ch}
+
+/* Cards */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:0 2px 10px rgba(21,39,30,.05)}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.stack{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.between{justify-content:space-between}
+
+/* Pictures with watermark word */
+.pic{position:relative;border-radius:var(--r);overflow:hidden;border:2px solid var(--gold);box-shadow:0 8px 26px rgba(6,53,35,.22);background:var(--emerald-deep)}
+.pic img{width:100%;height:100%;object-fit:cover}
+.pic::after{content:attr(data-word);position:absolute;left:0;right:0;bottom:0;padding:38px 16px 12px;
+  font-family:var(--display);font-weight:700;font-size:clamp(1.5rem,6vw,2.6rem);letter-spacing:.06em;
+  color:rgba(255,255,255,.82);text-shadow:0 2px 12px rgba(0,0,0,.45);
+  background:linear-gradient(180deg,transparent,rgba(6,53,35,.72))}
+.pic.sq{aspect-ratio:1/1}
+.pic.wide{aspect-ratio:16/9}
+.pic.banner{aspect-ratio:16/7}
+.split{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.split{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}}
+
+/* Hero */
+.hero{position:relative;border-radius:22px;overflow:hidden;border:2px solid var(--gold);box-shadow:0 14px 36px rgba(6,53,35,.3)}
+.hero img{width:100%;aspect-ratio:16/10;object-fit:cover}
+@media(min-width:760px){.hero img{aspect-ratio:16/7}}
+.hero .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,53,35,.05) 20%,rgba(6,53,35,.88));display:flex;flex-direction:column;justify-content:flex-end;padding:18px;color:#fff;gap:6px}
+.hero h1{font-size:clamp(1.6rem,6.2vw,2.9rem)}
+.hero .slogan{font-size:clamp(.95rem,3.2vw,1.2rem);color:var(--gold-light);font-weight:600}
+.hero .mark{position:absolute;top:14px;right:16px;font-family:var(--display);font-size:clamp(1rem,4vw,1.6rem);letter-spacing:.3em;color:rgba(255,255,255,.55);text-transform:uppercase}
+
+/* Buttons */
+button,.btn{font:inherit;font-weight:700;border:0;border-radius:999px;padding:12px 20px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+.btn-glow{position:relative;overflow:hidden;color:#22180a;background:linear-gradient(135deg,var(--gold-light),var(--gold) 60%,#c98a10);
+  box-shadow:0 0 0 0 rgba(223,162,31,.65),0 6px 16px rgba(160,110,10,.35);animation:pulse 2.2s ease-out infinite}
+.btn-glow::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-18deg);animation:shine 2.8s ease-in-out infinite}
+.btn-glow.green{color:#fff;background:linear-gradient(135deg,#19a468,var(--emerald) 65%,var(--emerald-deep));
+  box-shadow:0 0 0 0 rgba(25,164,104,.6),0 6px 16px rgba(6,53,35,.35);animation-name:pulseg}
+.btn-glow:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn-glow:active{transform:translateY(1px)}
+.btn-big{font-size:1.05rem;padding:16px 22px;width:100%}
+.btn-plain{background:var(--emerald-soft);color:var(--emerald);border:1px solid #bfdccb}
+.btn-plain:hover{background:#d3e9dc}
+.btn-ghost{background:transparent;color:var(--emerald);border:1px solid var(--line);padding:8px 14px;font-size:.88rem}
+.btn-wa{background:#1fa855;color:#fff;padding:8px 14px;font-size:.88rem}
+button[disabled]{opacity:.45;cursor:not-allowed;animation:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(223,162,31,.7),0 6px 16px rgba(160,110,10,.35)}70%{box-shadow:0 0 0 16px rgba(223,162,31,0),0 6px 16px rgba(160,110,10,.35)}100%{box-shadow:0 0 0 0 rgba(223,162,31,0),0 6px 16px rgba(160,110,10,.35)}}
+@keyframes pulseg{0%{box-shadow:0 0 0 0 rgba(25,164,104,.65),0 6px 16px rgba(6,53,35,.35)}70%{box-shadow:0 0 0 16px rgba(25,164,104,0),0 6px 16px rgba(6,53,35,.35)}100%{box-shadow:0 0 0 0 rgba(25,164,104,0),0 6px 16px rgba(6,53,35,.35)}}
+@keyframes shine{0%,55%{left:-60%}100%{left:130%}}
+@media(prefers-reduced-motion:reduce){.btn-glow,.btn-glow::after,.spin{animation:none!important}}
+
+/* Gauge */
+.gauge{height:26px;border-radius:999px;background:#e9e1c6;overflow:hidden;border:1px solid var(--line)}
+.gauge i{display:block;height:100%;min-width:26px;border-radius:999px;background:linear-gradient(90deg,var(--emerald),#19a468,var(--gold));box-shadow:0 0 14px rgba(223,162,31,.7)}
+.big{font-family:var(--display);font-size:clamp(1.7rem,7vw,2.5rem);font-weight:700;color:var(--emerald);line-height:1}
+
+/* Steps */
+.steps{counter-reset:s}
+.step{display:flex;gap:12px;align-items:flex-start}
+.step::before{counter-increment:s;content:counter(s);flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  font-family:var(--display);font-weight:700;font-size:1.2rem;color:#22180a;background:radial-gradient(circle at 30% 30%,var(--gold-light),var(--gold))}
+
+/* Tiles */
+.tile{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.tile span{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.tile b{font-family:var(--display);font-size:1.55rem;color:var(--emerald)}
+.tile.gold{background:linear-gradient(135deg,#fff7dc,#fdeeb9);border-color:#ecd48a}
+.tile small{color:var(--muted)}
+
+/* Lists and tables */
+.list{display:flex;flex-direction:column}
+.item{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:12px 0;border-bottom:1px dashed var(--line)}
+.item:last-child{border-bottom:0}
+.item .who{font-weight:600}
+.item small{color:var(--muted);display:block}
+.amt{font-weight:700;white-space:nowrap}
+.amt.in{color:var(--ok)} .amt.out{color:var(--bad)}
+.pill{display:inline-block;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:999px;letter-spacing:.03em;white-space:nowrap}
+.p-ok{background:#dff3e6;color:#17683f} .p-warn{background:#fdeccb;color:#8a5a12} .p-bad{background:#f9dcd8;color:#8f2b21} .p-info{background:#e6eef8;color:#2b4f7d} .p-gold{background:#fbeebf;color:#6b4a06}
+.tscroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.92rem}
+th{font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:left;padding:8px;border-bottom:2px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.r,th.r{text-align:right}
+
+/* Forms */
+label{font-size:.84rem;font-weight:600;color:var(--emerald);display:flex;flex-direction:column;gap:5px}
+input,select,textarea{font:inherit;padding:11px 12px;border-radius:10px;border:1px solid #cfc6a7;background:#fff;color:var(--ink);width:100%}
+textarea{min-height:70px;resize:vertical}
+.choices{display:flex;gap:8px;flex-wrap:wrap}
+.choices label{flex:1 1 90px;flex-direction:row;align-items:center;justify-content:center;gap:6px;padding:11px 8px;border:2px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;font-size:.92rem;color:var(--ink);text-align:center}
+.choices input{position:absolute;opacity:0;width:1px;height:1px}
+.choices label:has(input:checked){border-color:var(--gold);background:#fff6d8;box-shadow:0 0 0 3px rgba(223,162,31,.25)}
+.choices label:has(input:focus-visible){outline:3px solid var(--gold-light)}
+.check{flex-direction:row;align-items:center;gap:8px;font-weight:500;color:var(--ink)}
+.check input{width:20px;height:20px;flex:none}
+.note{font-size:.86rem;color:var(--muted);background:#f4eed9;border-left:4px solid var(--gold);padding:10px 12px;border-radius:8px}
+.note.lock{border-left-color:var(--bad);background:#fbeeea;color:#6d2a22}
+.thumb{width:64px;height:64px;border-radius:10px;object-fit:cover;border:1px solid var(--line);flex:none}
+
+/* Bars */
+.bars{display:flex;gap:10px;align-items:flex-end;height:150px;padding-top:10px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;height:100%;min-width:0}
+.bar i{display:block;width:100%;max-width:60px;border-radius:8px 8px 0 0;background:linear-gradient(180deg,var(--gold),var(--emerald))}
+.bar b{font-size:.78rem} .bar span{font-size:.72rem;color:var(--muted);text-align:center}
+.meter{height:10px;border-radius:999px;background:#e9e1c6;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--emerald)}
+.meter.g i{background:var(--gold)}
+
+/* Member card */
+.mcard{border-radius:18px;padding:16px;color:#fff;background:linear-gradient(135deg,var(--emerald-deep),var(--emerald) 55%,#15804f);border:2px solid var(--gold);display:flex;gap:14px;align-items:center;box-shadow:0 8px 22px rgba(6,53,35,.3)}
+.mcard .qr{background:#fff;padding:6px;border-radius:10px;flex:none}
+.mcard small{color:var(--gold-light);letter-spacing:.1em;text-transform:uppercase;font-size:.68rem}
+.mcard b{font-family:var(--display);font-size:1.3rem;display:block}
+
+/* Poster */
+.poster{background:linear-gradient(180deg,var(--emerald-deep),var(--emerald));color:#fff;border-radius:20px;border:3px solid var(--gold);padding:22px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.poster .qr{background:#fff;padding:12px;border-radius:14px;box-shadow:0 0 26px rgba(223,162,31,.6)}
+.poster h3{color:var(--gold-light);font-size:1.6rem}
+.poster small{color:#cfe6d9}
+
+/* Modal */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(6,35,23,.72);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.on{display:flex}
+.sheet{background:var(--paper);border-radius:20px;border:2px solid var(--gold);max-width:420px;width:100%;max-height:92%;overflow:auto;padding:22px;display:flex;flex-direction:column;gap:14px;text-align:center}
+.spin{width:54px;height:54px;border-radius:50%;border:5px solid #eadfb8;border-top-color:var(--gold);margin:6px auto;animation:rot 1s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.receipt{border:1px dashed #cdb776;border-radius:14px;padding:14px;text-align:left;background:#fffbea;display:flex;flex-direction:column;gap:6px;font-size:.93rem}
+.receipt div{display:flex;justify-content:space-between;gap:10px}
+.receipt span{color:var(--muted)}
+.okmark{width:62px;height:62px;border-radius:50%;margin:0 auto;display:grid;place-items:center;background:radial-gradient(circle at 30% 30%,#3bcf8a,var(--ok));color:#fff;font-size:2rem;box-shadow:0 0 22px rgba(31,138,82,.55)}
+footer{border-top:1px solid var(--line);padding:18px 0 30px;color:var(--muted);font-size:.84rem;text-align:center}
+
+/* v2 */
+.acct{margin-left:auto;display:flex;align-items:center;gap:8px;text-decoration:none;color:#fff;padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);max-width:55%}
+.acct b{display:block;font-size:.84rem;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px}
+.acct small{display:block;font-size:.68rem;color:var(--gold-light);letter-spacing:0;text-transform:none}
+.av{flex:none;border-radius:50%;object-fit:cover;display:inline-grid;place-items:center;font-weight:700;color:#22180a;background:radial-gradient(circle at 30% 30%,var(--gold-light),var(--gold));border:2px solid var(--gold)}
+.cal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(min-width:700px){.cal{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.cell{border-radius:12px;padding:10px 8px;display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);font-size:.8rem;min-width:0}
+.cell b{font-size:.86rem}
+.c-paye{background:#dff3e6;border-color:#a9d8bb;color:#17683f}
+.c-nonpaye{background:#f9dcd8;border-color:#e9aaa2;color:#8f2b21}
+.c-encours{background:#fdeccb;border-color:#ecc983;color:#8a5a12}
+.c-avenir{background:#f3efe2;color:var(--muted)}
+.c-avant{background:transparent;color:#a9a48f;border-style:dashed}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px}
+.d-ok{background:var(--ok)}.d-bad{background:var(--bad)}.d-warn{background:#e0a23a}.d-wait{background:#cfc7ae}
+.task{display:flex;justify-content:space-between;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-weight:600;border-left:5px solid var(--gold)}
+.task b{font-size:1.6rem;color:var(--gold);line-height:1}
+.task:hover{background:#fff6d8}
+.rl{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:4px;color:var(--muted)}
+.bars{gap:4px}
+.bar .pair{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:2px;min-height:0}
+.bar .pair i{width:44%;max-width:22px;border-radius:5px 5px 0 0;min-height:2px}
+.bar .pair i.in{background:linear-gradient(180deg,#2bb673,var(--ok))}
+.bar .pair i.out{background:linear-gradient(180deg,#d9695c,var(--bad))}
+.mcard{flex-wrap:wrap}
+/* v3 */
+.c-attente{background:#e6eef8;border-color:#b9cbe4;color:#2b4f7d}
+.d-blue{background:#5b84b8}
+.lnk{font:inherit;font-weight:600;background:none;border:0;padding:2px 4px;border-radius:6px;color:var(--emerald);text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
+.lnk:hover{background:var(--emerald-soft)}
+.lnk[disabled]{color:var(--muted);text-decoration:none;cursor:default;opacity:1}
+.soon{display:flex;flex-direction:column;gap:10px;text-align:left}
+.dlist{display:flex;flex-direction:column;text-align:left;max-height:55vh;overflow:auto}
+.dlist .item{padding:9px 0}
+.months label{flex:1 1 74px;flex-direction:column;gap:0;padding:8px 4px;font-size:.86rem}
+.months label small{font-size:.68rem;color:var(--muted);font-weight:500}
+.choices label:has(input:disabled){opacity:.45;cursor:not-allowed;background:#f3efe2}
+.pick{width:100%;text-align:left;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;border-radius:0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pick:hover .who{text-decoration:underline}
+</style>
+<style>
+.months label{flex:1 1 74px;flex-direction:column;gap:0;padding:8px 4px;font-size:.86rem}
+.months label small{font-size:.68rem;color:var(--muted);font-weight:500}
+.choices label:has(input:disabled){opacity:.45;cursor:not-allowed;background:#f3efe2}
+.pick{width:100%;text-align:left;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;border-radius:0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lnk{font:inherit;font-weight:600;background:none;border:0;padding:2px 4px;border-radius:6px;color:var(--emerald);text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
+.lnk[disabled]{color:var(--muted);text-decoration:none;cursor:default}
+.dlist{display:flex;flex-direction:column;text-align:left;max-height:55vh;overflow:auto}
+.c-attente{background:#e6eef8;border-color:#b9cbe4;color:#2b4f7d}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.6rem;letter-spacing:.12em;font-weight:700;color:var(--emerald);background:#fff6d8;border:2px dashed var(--gold);border-radius:12px;padding:10px 14px;text-align:center}
+.loading{opacity:.55;pointer-events:none}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--emerald-deep);color:#fff;padding:12px 18px;border-radius:12px;z-index:60;max-width:92%;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+#toast.bad{background:#8f2b21}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <div class="crest" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#063523" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V12a8 8 0 0 1 16 0v9"/><path d="M12 4V2"/><path d="M9 21v-4a3 3 0 0 1 6 0v4"/><path d="M2 21h20"/></svg>
+      </div>
+      <div><small>Les Serviteurs de la</small><strong>Mosquée Afia 1</strong></div>
+      <a class="acct" href="#connexion" id="whoBox"><span><b>Visiteur</b><small>Se connecter</small></span></a>
+    </div>
+    <nav id="nav" aria-label="Pages du site"></nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- DEMARRAGE -->
+<section class="view" id="v-setup">
+  <div><h2>Première mise en service</h2><p class="lead">L'application est vide. Créez d'abord le compte du président. C'est lui qui nommera ensuite les responsables.</p></div>
+  <form class="card stack" id="fSetup">
+    <label for="suName">Nom complet du président<input id="suName" autocomplete="off" placeholder="Ex. Cheikh Ndiaye"></label>
+    <label for="suPhone">Téléphone du président<input id="suPhone" inputmode="tel" placeholder="Ex. 77 123 45 67"></label>
+    <p class="note lock" id="suErr" hidden></p>
+    <button class="btn-glow btn-big" type="submit">Créer le compte du président</button>
+  </form>
+  <div class="card stack" id="suDone" hidden></div>
+</section>
+
+<!-- ACCUEIL -->
+<section class="view" id="v-accueil">
+  <div class="hero">
+    <img src="img/1-accueil.jpg" alt="La mosquée au coucher du soleil, des fidèles marchent vers l'entrée">
+    <div class="veil">
+      <span class="mark">Transparence</span>
+      <h1>Les Serviteurs de la Mosquée Afia 1</h1>
+      <p class="slogan">Chaque franc compte. Chaque franc se voit.</p>
+    </div>
+  </div>
+  <p class="note" id="hello"></p>
+  <div class="card stack">
+    <div class="row between"><h3>Objectif : la construction de la mosquée</h3><span class="pill p-gold" id="gaugePct"></span></div>
+    <div class="gauge" role="img" aria-label="Avancement de la collecte"><i id="gaugeBar" style="width:0"></i></div>
+    <div class="row between"><span><span class="big num" id="gaugeNow">…</span> collectés</span><span class="lead num" id="gaugeGoal"></span></div>
+  </div>
+  <div class="grid g3" id="cta"></div>
+  <div class="split">
+    <div class="pic sq" data-word="Solidarité"><img src="img/3-don.jpg" alt="Des mains déposent un billet dans la caisse de dons"></div>
+    <div class="card stack">
+      <h2>Comment ça marche</h2>
+      <div class="stack steps">
+        <div class="step"><div><b>Je verse ma cotisation</b><p class="lead">Au trésorier, ou par les moyens convenus (Wave, Orange Money, espèces). Le paiement en ligne sur ce site arrive bientôt.</p></div></div>
+        <div class="step"><div><b>Je la déclare sur le site</b><p class="lead">Dans mon espace membre : le montant, la date et les mois concernés.</p></div></div>
+        <div class="step"><div><b>Le trésorier vérifie et valide</b><p class="lead">Seule une cotisation validée entre dans les comptes publics. Je suis son statut dans ma fiche.</p></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="card stack">
+    <div class="row between"><h3>Derniers mouvements</h3><a class="btn btn-ghost" href="#transparence">Tout voir</a></div>
+    <div class="list" id="homeFeed"></div>
+  </div>
+  <div class="pic banner" data-word="Bâtir ensemble"><img src="img/6-construction.jpg" alt="La mosquée en construction, ouvriers et habitants travaillent ensemble"></div>
+</section>
+
+<!-- CONNEXION -->
+<section class="view" id="v-connexion">
+  <div><h2>Connexion</h2><p class="lead">Connectez-vous avec votre numéro de téléphone. La première fois, utilisez le code d'activation donné par le trésorier.</p></div>
+  <p class="note lock" id="needLogin" hidden></p>
+  <div class="card stack" id="logged" hidden></div>
+  <div class="choices" id="loginTabs">
+    <label><input type="radio" name="lgMode" value="login" checked>J'ai déjà mon code</label>
+    <label><input type="radio" name="lgMode" value="act">Première connexion</label>
+  </div>
+  <form class="card stack" id="fLogin">
+    <label for="lgPhone">Mon numéro de téléphone<input id="lgPhone" inputmode="tel" autocomplete="tel" placeholder="Ex. 77 123 45 67"></label>
+    <label for="lgPin">Mon code personnel<input id="lgPin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" placeholder="4 chiffres (6 pour les responsables)"></label>
+    <p class="note lock" id="lgErr" hidden></p>
+    <button class="btn-glow btn-big" type="submit">Me connecter</button>
+    <p class="note">Code oublié ? Demandez au trésorier un nouveau code d'activation.</p>
+  </form>
+  <form class="card stack" id="fAct" hidden>
+    <label for="acPhone">Mon numéro de téléphone<input id="acPhone" inputmode="tel" autocomplete="tel" placeholder="Ex. 77 123 45 67"></label>
+    <label for="acCode">Code d'activation reçu du trésorier<input id="acCode" autocomplete="off" placeholder="Ex. KTP-492" style="text-transform:uppercase"></label>
+    <label for="acPin">Je choisis mon code personnel<input id="acPin" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" placeholder="4 chiffres (6 pour les responsables)"></label>
+    <label for="acPin2">Je le retape<input id="acPin2" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"></label>
+    <p class="note lock" id="acErr" hidden></p>
+    <button class="btn-glow green btn-big" type="submit">Activer mon compte</button>
+  </form>
+</section>
+
+<!-- ESPACE MEMBRE -->
+<section class="view" id="v-espace">
+  <div><h2>Ma fiche</h2><p class="lead">Votre carte, votre suivi et votre historique. Vous seul et les responsables voyez ce détail.</p></div>
+  <div id="ficheCard"></div>
+  <div class="grid g3" id="ficheKpis"></div>
+  <div class="card stack"><div class="row between"><h3 id="calTitle">Mon suivi, mois par mois</h3><select id="calYear" style="width:auto"></select></div><div class="cal" id="ficheCal"></div><div class="row" style="gap:14px;font-size:.82rem;color:var(--muted)"><span><i class="dot d-ok"></i> Payé</span><span><i class="dot" style="background:#5b84b8"></i> En attente</span><span><i class="dot d-bad"></i> Non payé</span><span><i class="dot d-wait"></i> À venir</span></div></div>
+  <div class="card stack"><h3>Historique</h3><div class="list" id="ficheHist"></div></div>
+  <div class="card stack"><label for="selfie">Ma photo (selfie)<input type="file" id="selfie" accept="image/*" capture="user"></label></div>
+</section>
+
+<!-- DECLARER -->
+<section class="view" id="v-cotiser">
+  <div class="split">
+    <div class="pic sq" data-word="Régularité"><img src="img/2-cotisation.jpg" alt="Un membre montre sa carte numérique sur son téléphone"></div>
+    <form class="card stack" id="fCot">
+      <h2>Je déclare ma cotisation</h2>
+      <p class="lead">Vous déclarez ici une cotisation déjà versée. Elle reste « en attente » jusqu'à ce que le trésorier la vérifie et la valide.</p>
+      <label for="cotYear">Année<select id="cotYear"></select></label>
+      <div><label>Mois payés</label><div class="choices months" id="cotMonths"></div></div>
+      <div><label>Montant par mois</label>
+        <div class="choices">
+          <label><input type="radio" name="cotAmt" value="1000" checked>1 000 F</label>
+          <label><input type="radio" name="cotAmt" value="other">Autre somme</label>
+        </div>
+      </div>
+      <label for="cotOther" id="cotOtherBox" hidden>Autre somme par mois, 1 000 F minimum<input id="cotOther" inputmode="numeric" placeholder="Ex. 3000"></label>
+      <label for="cotDate">Date du paiement<input type="date" id="cotDate"></label>
+      <div><label>Comment j'ai payé</label>
+        <div class="choices">
+          <label><input type="radio" name="cotPay" value="especes" checked>Espèces</label>
+          <label><input type="radio" name="cotPay" value="wave">Wave</label>
+          <label><input type="radio" name="cotPay" value="om">Orange Money</label>
+        </div>
+      </div>
+      <p class="note" id="cotTotal"></p>
+      <p class="note lock" id="cotErr" hidden></p>
+      <button class="btn-glow btn-big" type="submit">Déclarer ma cotisation</button>
+    </form>
+  </div>
+</section>
+
+<!-- MEMBRES -->
+<section class="view" id="v-membres">
+  <div><h2>Membres</h2><p class="lead" id="memLead"></p></div>
+  <label for="memQ">Rechercher<input id="memQ" type="search" placeholder="Nom ou prénom" autocomplete="off"></label>
+  <div class="grid g3" id="memKpis"></div>
+  <div class="card stack"><div class="list" id="memberList"></div></div>
+</section>
+
+<!-- TRANSPARENCE -->
+<section class="view" id="v-transparence">
+  <div><h2>Où va l'argent</h2><p class="lead">Les comptes de la mosquée, visibles par tous. Seules les opérations validées sont comptées.</p></div>
+  <div class="row"><label for="trYear" style="flex-direction:row;align-items:center;gap:8px">Année<select id="trYear" style="width:auto"></select></label></div>
+  <div class="grid g3" id="kpis"></div>
+  <div class="grid g2">
+    <div class="card stack"><h3>Solde par fonds</h3><div class="stack" id="fundBox"></div></div>
+    <div class="card stack"><h3>Où se trouve l'argent</h3><div class="stack" id="cashBox"></div></div>
+  </div>
+  <div class="card stack"><h3>Entrées et dépenses, mois par mois</h3><div class="bars" id="monthBars"></div><div class="row" style="gap:14px;font-size:.82rem;color:var(--muted)"><span><i class="dot d-ok"></i> Entrées</span><span><i class="dot d-bad"></i> Dépenses</span></div></div>
+  <div class="card stack"><h3>Détail par mois</h3><p class="lead">Touchez un montant pour voir la liste détaillée des opérations.</p><div class="tscroll"><table><thead><tr><th>Mois</th><th class="r">Cotisations</th><th class="r">Dons</th><th class="r">Collectes</th><th class="r">Dépenses</th></tr></thead><tbody id="monthRows"></tbody></table></div></div>
+  <div class="card stack"><h3>Contrôle du mois</h3><p class="lead">Chaque mois, le trésorier compte l'argent réel et un signataire confirme. Tout écart avec le site est affiché ici.</p><div class="list" id="ctlPublic"></div></div>
+  <div class="card stack"><h3>Les dépenses</h3><div class="list" id="expPublic"></div></div>
+  <form class="card stack" id="fRc">
+    <h3>Vérifier un reçu</h3>
+    <div class="row"><input id="rcIn" placeholder="Ex. AF1-2027-0120" style="flex:1 1 180px"><button class="btn-glow" type="submit">Vérifier</button></div>
+    <div id="rcOut"></div>
+  </form>
+</section>
+
+<!-- A FAIRE -->
+<section class="view" id="v-taches">
+  <div><h2>À faire</h2><p class="lead" id="taskLead"></p></div>
+  <div class="stack" id="taskList"></div>
+  <div class="card stack"><h3>Mon rôle</h3><div id="roleBox"></div></div>
+</section>
+
+<!-- COTISATIONS A VALIDER -->
+<section class="view" id="v-decl">
+  <div><h2>Cotisations à valider</h2><p class="lead">Les membres déclarent les cotisations versées. Le trésorier ou un adjoint vérifie le paiement, puis valide ou rejette. Personne ne valide sa propre cotisation.</p></div>
+  <div class="stack" id="declList"></div>
+  <div class="card stack"><h3>Dernières décisions</h3><div class="list" id="declDone"></div></div>
+</section>
+
+<!-- COTISER POUR UN MEMBRE -->
+<section class="view" id="v-pourmembre">
+  <div><h2>Cotiser pour un membre</h2><p class="lead">Pour les membres sans téléphone ou qui ne savent pas utiliser l'application. Vous recevez l'argent et vous enregistrez : la cotisation est comptée tout de suite, avec votre nom. Votre propre cotisation doit être validée par un adjoint.</p></div>
+  <div class="card stack" id="cashPickBox">
+    <label for="cashQ">Rechercher un membre<input id="cashQ" type="search" placeholder="Tapez un nom ou un prénom" autocomplete="off"></label>
+    <div class="list" id="cashList"></div>
+  </div>
+  <form class="card stack" id="cashForm" hidden>
+    <div class="row between"><div class="row" id="cashWhoBox"></div><button type="button" class="btn-ghost" id="cashBack">Changer de membre</button></div>
+    <label for="cashYear">Année<select id="cashYear"></select></label>
+    <div><label>Mois à cotiser (vous pouvez cocher les mois déjà passés)</label><div class="choices months" id="cashMonths"></div></div>
+    <div><label>Montant par mois</label>
+      <div class="choices">
+        <label><input type="radio" name="cashAmt" value="1000" checked>1 000 F</label>
+        <label><input type="radio" name="cashAmt" value="other">Autre somme</label>
+      </div>
+    </div>
+    <label for="cashOther" id="cashOtherBox" hidden>Autre somme par mois, 1 000 F minimum<input id="cashOther" inputmode="numeric" placeholder="Ex. 3000"></label>
+    <label for="cashPay">Moyen utilisé<select id="cashPay"><option value="especes">Espèces</option><option value="wave">Wave</option><option value="om">Orange Money</option></select></label>
+    <p class="note" id="cashTotal"></p>
+    <p class="note lock" id="cashErr" hidden></p>
+    <button class="btn-glow green btn-big" type="submit" id="cashBtn">Enregistrer la cotisation</button>
+  </form>
+  <form class="card stack" id="fDonRec">
+    <h3>Enregistrer un don reçu en main propre</h3>
+    <div class="grid g2">
+      <label for="drName">Nom du donateur (vide = anonyme)<input id="drName" autocomplete="off"></label>
+      <label for="drAmt">Montant en francs CFA<input id="drAmt" inputmode="numeric" placeholder="Ex. 10000"></label>
+      <label for="drFund">Fonds<select id="drFund"><option>Construction</option><option>Social</option></select></label>
+      <label for="drPay">Moyen<select id="drPay"><option value="especes">Espèces</option><option value="wave">Wave</option><option value="om">Orange Money</option></select></label>
+    </div>
+    <p class="note lock" id="drErr" hidden></p>
+    <button class="btn-glow" type="submit">Enregistrer le don</button>
+  </form>
+</section>
+
+<!-- AJOUTER UN MEMBRE -->
+<section class="view" id="v-ajout">
+  <div><h2>Ajouter un membre</h2><p class="lead">Un nouveau membre paie sa carte à l'inscription : elle est comptée tout de suite. Un ancien membre, qui a déjà payé sa carte, est ajouté sans rien payer. Chaque membre reçoit un code d'activation à lui transmettre.</p></div>
+  <form class="card stack" id="fAj">
+    <div><label>Type d'inscription</label>
+      <div class="choices">
+        <label><input type="radio" name="ajType" value="nouveau" checked>Nouveau membre</label>
+        <label><input type="radio" name="ajType" value="ancien">Ancien membre</label>
+      </div>
+    </div>
+    <label for="ajName">Nom complet<input id="ajName" autocomplete="off" placeholder="Ex. Awa Ndiaye"></label>
+    <label for="ajPhone">Téléphone<input id="ajPhone" inputmode="tel" placeholder="Ex. 77 123 45 67"></label>
+    <label for="ajJoin">Mois d'arrivée<input type="month" id="ajJoin"></label>
+    <label for="ajPhoto">Photo (facultatif)<input type="file" id="ajPhoto" accept="image/*" capture="user"></label>
+    <div class="stack" id="ajNewBox">
+      <div><label>Prix de la carte de membre (obligatoire)</label>
+        <div class="choices">
+          <label><input type="radio" name="ajAmt" value="1000" checked>1 000 F</label>
+          <label><input type="radio" name="ajAmt" value="other">Autre somme</label>
+        </div>
+      </div>
+      <label for="ajOther" id="ajOtherBox" hidden>Autre somme, 1 000 F minimum<input id="ajOther" inputmode="numeric" placeholder="Ex. 5000"></label>
+      <label for="ajPay">Moyen utilisé<select id="ajPay"><option value="especes">Espèces</option><option value="wave">Wave</option><option value="om">Orange Money</option></select></label>
+    </div>
+    <div class="stack" id="ajOldBox" hidden>
+      <label for="ajOldCard">Numéro de l'ancienne carte (facultatif)<input id="ajOldCard" autocomplete="off" placeholder="Ex. 0457"></label>
+      <p class="note">Ancien membre : sa carte a déjà été payée avant l'application. Aucun montant n'est ajouté aux comptes. L'ajout est inscrit dans le journal avec votre nom.</p>
+    </div>
+    <p class="note lock" id="ajErr" hidden></p>
+    <button class="btn-glow green btn-big" type="submit" id="ajBtn">Inscrire le membre et encaisser la carte</button>
+  </form>
+</section>
+
+<!-- COLLECTES -->
+<section class="view" id="v-collectes">
+  <div><h2>Collectes à la mosquée</h2><p class="lead">Un responsable saisit le montant compté, deux autres responsables le valident avant qu'il entre dans les recettes.</p></div>
+  <form class="card stack" id="fCol">
+    <h3>Enregistrer une collecte</h3>
+    <div class="grid g2">
+      <label for="colDate">Date<input type="date" id="colDate"></label>
+      <label for="colAmt">Montant compté en francs CFA<input id="colAmt" inputmode="numeric" placeholder="Ex. 13500"></label>
+    </div>
+    <label for="colPlace">Lieu ou occasion (facultatif)<input id="colPlace" placeholder="Ex. Quête du vendredi, Gamou, Tabaski"></label>
+    <label for="colPhoto">Photo de l'argent compté ou du PV (facultatif)<input type="file" id="colPhoto" accept="image/*"></label>
+    <p class="note lock" id="colErr" hidden></p>
+    <button class="btn-glow" type="submit">Enregistrer le comptage</button>
+  </form>
+  <div class="card stack"><h3>Dernières collectes</h3><div class="list" id="colList"></div></div>
+</section>
+
+<!-- DEPENSES -->
+<section class="view" id="v-depenses">
+  <div><h2>Dépenses</h2><p class="lead">Deux signataires doivent approuver. À partir de 100 000 F, il en faut trois. Celui qui demande n'approuve jamais. Le trésorier paie ensuite avec la photo de la facture.</p></div>
+  <div class="stack" id="depList"></div>
+  <form class="card stack" id="fDep">
+    <h3>Nouvelle demande de dépense</h3>
+    <label for="depMotif">Motif<input id="depMotif" placeholder="Ex. Remplacement de 4 ampoules"></label>
+    <div class="grid g3">
+      <label for="depAmt">Montant en francs CFA<input id="depAmt" inputmode="numeric" placeholder="Ex. 8000"></label>
+      <label for="depFund">Fonds<select id="depFund"><option>Construction</option><option>Social</option></select></label>
+      <label for="depCash">Payée depuis<select id="depCash"><option value="especes">Espèces</option><option value="mobile">Mobile money</option><option value="banque">Banque</option></select></label>
+    </div>
+    <label class="check" for="depSoc" id="depSocBox"><input type="checkbox" id="depSoc">Aide sociale</label>
+    <label for="depBenef" id="depBenefBox" hidden>Nom de la personne aidée (visible seulement par le service social, les signataires et le président)<input id="depBenef"></label>
+    <p class="note lock" id="depErr" hidden></p>
+    <button class="btn-glow" type="submit">Envoyer la demande</button>
+  </form>
+</section>
+
+<!-- CAISSES -->
+<section class="view" id="v-caisses">
+  <div><h2>Caisses et banque</h2><p class="lead">Un dépôt à la banque ne change les soldes qu'après la validation de 2 responsables (président ou signataires). C'est un transfert interne, pas une recette.</p></div>
+  <div class="grid g3" id="cashTiles"></div>
+  <form class="card stack" id="fDepot">
+    <h3>Enregistrer un dépôt à la banque</h3>
+    <div class="grid g3">
+      <label for="dpFrom">Depuis<select id="dpFrom"><option value="especes">Espèces</option><option value="mobile">Mobile money</option></select></label>
+      <label for="dpAmt">Montant en francs CFA<input id="dpAmt" inputmode="numeric" placeholder="Ex. 10000"></label>
+      <label for="dpRef">Bordereau ou référence<input id="dpRef" placeholder="Ex. 00251"></label>
+    </div>
+    <label for="dpDate">Date de l'opération<input type="date" id="dpDate"></label>
+    <label for="dpPhoto">Photo du reçu bancaire<input type="file" id="dpPhoto" accept="image/*"></label>
+    <p class="note lock" id="dpErr" hidden></p>
+    <button class="btn-glow green" type="submit">Enregistrer et envoyer à la validation</button>
+  </form>
+  <div class="card stack"><h3>Dépôts vers la banque</h3><div class="list" id="dpList"></div></div>
+</section>
+
+<!-- CONTROLE -->
+<section class="view" id="v-controle">
+  <div><h2>Contrôle du mois</h2><p class="lead">Le trésorier compte l'argent réel dans chaque caisse. Un signataire confirme. L'écart éventuel est affiché publiquement.</p></div>
+  <div class="grid g3" id="ctlSite"></div>
+  <form class="card stack" id="fCtl">
+    <h3>Saisir les soldes réels de ce mois</h3>
+    <div class="grid g3">
+      <label for="ctlEsp">Espèces comptées<input id="ctlEsp" inputmode="numeric"></label>
+      <label for="ctlMob">Solde mobile money réel<input id="ctlMob" inputmode="numeric"></label>
+      <label for="ctlBank">Solde bancaire réel<input id="ctlBank" inputmode="numeric"></label>
+    </div>
+    <p class="note lock" id="ctlErr" hidden></p>
+    <button class="btn-glow" type="submit">Envoyer le contrôle au signataire</button>
+  </form>
+  <div class="card stack"><h3>Historique des contrôles</h3><div class="list" id="ctlList"></div></div>
+</section>
+
+<!-- MATERIEL -->
+<section class="view" id="v-materiel">
+  <div class="split">
+    <div class="pic sq" data-word="Partage"><img src="img/5-materiel.jpg" alt="Nattes, bouilloires et haut-parleur offerts à la mosquée"></div>
+    <form class="card stack" id="fMat">
+      <h2>Dons matériels</h2>
+      <p class="lead">Chaque objet offert est inscrit au registre des dons en nature, distinct des recettes.</p>
+      <label for="matObj">Objet offert<input id="matObj" placeholder="Ex. Nattes de prière"></label>
+      <div class="grid g2">
+        <label for="matQty">Quantité<input id="matQty" inputmode="numeric" placeholder="Ex. 10"></label>
+        <label for="matWho">Donateur<input id="matWho" placeholder="Ex. Famille Diop"></label>
+      </div>
+      <label for="matDesc">Description (facultatif)<input id="matDesc"></label>
+      <label for="matPhoto">Photo (facultatif)<input type="file" id="matPhoto" accept="image/*"></label>
+      <p class="note lock" id="matErr" hidden></p>
+      <button class="btn-glow green" type="submit">Enregistrer le don</button>
+    </form>
+  </div>
+  <div class="card stack"><h3>Registre des dons en nature</h3><div class="list" id="matList"></div></div>
+</section>
+
+<!-- AFFICHES -->
+<section class="view" id="v-affiches">
+  <div><h2>QR codes à afficher</h2><p class="lead">Trois affiches pour la mosquée. Les fidèles scannent avec leur téléphone et arrivent sur la bonne page.</p></div>
+  <div class="grid g3">
+    <div class="poster"><small>Affiche officielle n° 01</small><h3>Où va l'argent</h3><div class="qr" id="qr1"></div><small>Les Serviteurs de la Mosquée Afia 1</small></div>
+    <div class="poster"><small>Affiche officielle n° 02</small><h3>Déclarer ma cotisation</h3><div class="qr" id="qr2"></div><small>Les Serviteurs de la Mosquée Afia 1</small></div>
+    <div class="poster"><small>Affiche officielle n° 03</small><h3>Espace membre</h3><div class="qr" id="qr3"></div><small>Les Serviteurs de la Mosquée Afia 1</small></div>
+  </div>
+</section>
+
+<!-- JOURNAL -->
+<section class="view" id="v-journal">
+  <div><h2>Comptes et journal</h2><p class="lead">Chaque action d'un responsable est inscrite ici. Rien ne se supprime : une erreur s'annule de façon visible.</p></div>
+  <div class="card stack"><h3>Les responsables</h3><div class="list" id="respList"></div></div>
+  <form class="card stack" id="fRole" hidden>
+    <h3>Changer un rôle (président)</h3>
+    <div class="grid g2">
+      <label for="roleWho">Membre<select id="roleWho"></select></label>
+      <label for="roleNew">Nouveau rôle<select id="roleNew"><option value="tresorier">Trésorier</option><option value="adjoint">Trésorier adjoint</option><option value="social">Service social</option><option value="sign">Signataire</option><option value="">Aucun rôle (simple membre)</option></select></label>
+    </div>
+    <p class="note">Un seul trésorier à la fois : si vous en nommez un nouveau, l'ancien redevient simple membre. Vous pouvez nommer plusieurs adjoints. La personne devra se reconnecter.</p>
+    <p class="note lock" id="roleErr" hidden></p>
+    <button class="btn-glow" type="submit">Appliquer le changement</button>
+  </form>
+  <div class="card stack"><h3>Historique des changements de rôle</h3><div class="list" id="roleLog"></div></div>
+  <form class="card stack" id="fVoid" hidden>
+    <h3>Annuler une écriture erronée (président)</h3>
+    <div class="grid g2">
+      <label for="voidRc">Numéro du reçu<input id="voidRc" placeholder="Ex. AF1-2027-0012"></label>
+      <label for="voidWhy">Motif de l'annulation<input id="voidWhy" placeholder="Ex. Saisie en double"></label>
+    </div>
+    <p class="note lock" id="voidErr" hidden></p>
+    <button class="btn-plain" type="submit">Annuler cette écriture</button>
+  </form>
+  <div class="card stack"><h3>Journal des actions</h3><div class="list" id="logList"></div></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap stack" style="align-items:center">
+    <span>Les Serviteurs de la Mosquée Afia 1 · serviteursafia1.org</span>
+  </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="sheet" id="sheet"></div></div>
+<div id="toast" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
